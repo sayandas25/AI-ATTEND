@@ -1,34 +1,22 @@
-# Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-*.so
-.Python
+*.log
+.env
 .venv/
 venv/
-env/
-
-# Streamlit
-.streamlit/secrets.toml
-
-# Local databases and generated data
-*.db
-*.sqlite
-*.sqlite3
-
-# Generated samples/models/exports
-face_samples/*
-!face_samples/.gitkeep
-models/*
-!models/.gitkeep
-exports/*
-!exports/.gitkeep
-data/*
-!data/.gitkeep
-
-# OS/editor
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
+
+# Runtime-generated files
+/data/*.db
+/data/*.sqlite
+/exports/*.csv
+/exports/*.db
+/face_samples/*
+/models/*.yml
+/models/*.json
+
+# Keep folders
+!/data/.gitkeep
+!/exports/.gitkeep
+!/face_samples/.gitkeep
+!/models/.gitkeep

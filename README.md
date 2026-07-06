@@ -1,102 +1,45 @@
 # AI-Based Attendance Management System
 
-This is a complete Streamlit starter package for an AI-based attendance management system using facial recognition.
+This is a Streamlit-ready AI attendance management app using:
 
-## Features
-
-- Streamlit homepage and sidebar navigation
-- Secure login with bcrypt password hashing
-- Role-based access for Admin and Faculty users
+- Streamlit frontend
+- SQLite database
+- Secure password hashing
 - Student registration
-- Browser camera-based face sample capture
+- Browser-camera face capture
 - OpenCV Haar Cascade face detection
-- OpenCV LBPH face recognition model training
-- Attendance marking with duplicate prevention for the same student on the same date
+- LBPH face recognition
 - Attendance reports with CSV download
-- SQLite database backup
-- Activity logs
 
-## Default Demo Login
+## Default login
 
 ```text
-Admin:
-username: admin
-password: admin123
-
-Faculty:
-username: faculty
-password: faculty123
+admin / admin123
+faculty / faculty123
 ```
 
-Change these passwords before real deployment.
-
-## Folder Structure
-
-```text
-ai_attendance_streamlit_package/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── .streamlit/
-│   └── config.toml
-├── modules/
-│   ├── __init__.py
-│   ├── database.py
-│   ├── face_engine.py
-│   └── security.py
-├── data/
-│   └── .gitkeep
-├── face_samples/
-│   └── .gitkeep
-├── models/
-│   └── .gitkeep
-└── exports/
-    └── .gitkeep
-```
-
-## Run Locally
-
-1. Create and activate a virtual environment.
-
-```bash
-python -m venv .venv
-```
-
-Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-2. Install dependencies.
+## Run locally
 
 ```bash
 pip install -r requirements.txt
-```
-
-3. Run the app.
-
-```bash
 streamlit run app.py
 ```
 
 ## Upload to GitHub
 
-1. Create a new GitHub repository.
-2. Upload all files and folders from this package to the root of the repository.
-3. Make sure `app.py` and `requirements.txt` are in the root folder.
+Upload the full folder contents to your GitHub repository. Make sure these files are in the repository root:
 
-## Deploy on Streamlit Community Cloud
+```text
+app.py
+requirements.txt
+runtime.txt
+.streamlit/config.toml
+```
 
-1. Open Streamlit Community Cloud.
-2. Choose **New app**.
+## Deploy on Streamlit Cloud
+
+1. Go to Streamlit Community Cloud.
+2. Create a new app.
 3. Select your GitHub repository.
 4. Set the main file path as:
 
@@ -104,19 +47,8 @@ streamlit run app.py
 app.py
 ```
 
-5. Deploy.
+## Important note
 
-## Notes for Streamlit Cloud
+This fixed version is intentionally single-file, so it does not depend on `from modules import ...`. This avoids the common `ModuleNotFoundError` that happens when the `modules/` folder is not committed or is not placed at the repository root.
 
-- This version uses `st.camera_input`, which works through the browser camera.
-- Streamlit Cloud storage is temporary. For production use, connect a persistent database and external storage.
-- The app uses `opencv-contrib-python-headless` because LBPH is part of OpenCV contrib.
-
-## Suggested Real-World Improvements
-
-- Replace demo credentials after first login.
-- Add institution-specific roles and permissions.
-- Store face samples in cloud storage for permanent deployment.
-- Add consent and privacy notices before face capture.
-- Add admin-only student deletion and record editing tools.
-- Use HTTPS deployment and secure secrets management.
+Face recognition uses `opencv-contrib-python-headless`, because LBPH is available only in the contrib OpenCV package.
