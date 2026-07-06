@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local databases and generated data
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated samples/models/exports
+face_samples/*
+!face_samples/.gitkeep
+models/*
+!models/.gitkeep
+exports/*
+!exports/.gitkeep
+data/*
+!data/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
